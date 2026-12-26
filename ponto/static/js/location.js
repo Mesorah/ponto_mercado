@@ -8,9 +8,9 @@ function locationgeo(event) {
         (pos) => {
             const { latitude, longitude, accuracy } = pos.coords;
 
-            document.querySelector('#latitude').value = latitude;
-            document.querySelector('#longitude').value = longitude;
-            document.querySelector('#accuracy').value = accuracy;
+            document.querySelector('#id_latitude').value = latitude;
+        document.querySelector('#id_longitude').value = longitude;
+        document.querySelector('#id_accuracy').value = accuracy;
 
             form.submit();
         },

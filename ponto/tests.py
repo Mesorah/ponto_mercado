@@ -10,7 +10,8 @@ class PontoTest(TestCase):
 
     def test_coordinates_short_from_the_correct_location_PASS(self):
         request = self.client.post(reverse('ponto:home'), data={
-            'lat': 0, 'lon': 0
+            'latitude': -23.0341001, 'longitude': -50.0823358,
+            'accuracy': 10
         })
 
         self.assertRedirects(request, reverse('ponto:thanks'))

@@ -1,18 +1,18 @@
 from django.shortcuts import redirect, render
 
-from utils.verify_location import is_within_radius
+from .forms import LocalizationForm
 
 
 def home(request):
-    # if request.method == 'POST':
-    #     return redirect('ponto:thanks')
-    latitude = request.POST.get('latitude')
-    longitude = request.POST.get('longitude')
-    accuracy = request.POST.get('accuracy')
+    form = LocalizationForm()
 
-    raise KeyError(is_within_radius(-23.0341001, -50.0823358))
+    if request.method == 'POST':
+        form = LocalizationForm(request.POST)
 
-    return render(request, 'index.html')
+        if form.is_valid():
+            return redirect('ponto:thanks')
+
+    return render(request, 'index.html', context={'form': form})
 
 
 def thanks(request):

@@ -11,9 +11,8 @@
     <form action="" method="post" id="location-form">
         {% csrf_token %}
 
-        <input type="hidden" name="latitude" id="latitude">
-        <input type="hidden" name="longitude" id="longitude">
-        <input type="hidden" name="accuracy" id="accuracy">
+        {{ form.non_field_errors }}
+        {{ form }}
 
         <button type="submit" class="button">
             Bater ponto
