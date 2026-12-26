@@ -1,15 +1,23 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="{% static 'js/location.js' %}" defer></script>
 </head>
 <body>
-    <form action="" method="post">
+    <form action="" method="post" id="location-form">
         {% csrf_token %}
 
-        <button type="submit" id="button">Bater ponto</button>
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+        <input type="hidden" name="accuracy" id="accuracy">
+
+        <button type="submit" class="button">
+            Bater ponto
+        </button>
     </form>
 </body>
 </html>
