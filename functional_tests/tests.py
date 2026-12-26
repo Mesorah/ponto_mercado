@@ -14,7 +14,7 @@ class PontoTest(LiveServerTestCase):
         # Usuário, indo ao local correto, tenta burlar o sistema
         # e tenta bater ponto fora do local
         self.browser.get(self.live_server_url)
-        self.browser.find_element(By.Id, 'button').click()
+        self.browser.find_element(By.ID, 'button').click()
 
         error_message = WebDriverWait(self.browser, 10).until(
             EC.visibility_of_element_located(
@@ -25,7 +25,7 @@ class PontoTest(LiveServerTestCase):
         self.assertIn('Mensagem de erro genérica', error_message)
 
         # Ele recebe a mensagem de erro, e espera chegar no lugar certo
-        self.browser.find_element(By.Id, 'button').click()
+        self.browser.find_element(By.ID, 'button').click()
 
         # Tenta novamente, agora, no lugar correto, e,
         # recebe a mensagem de sucesso

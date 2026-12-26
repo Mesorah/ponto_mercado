@@ -1,6 +1,12 @@
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 
-def testing(request):
-    return HttpResponse('Init')
+def home(request):
+    if request.method == 'POST':
+        return redirect('ponto:thanks')
+
+    return render(request, 'index.html')
+
+
+def thanks(request):
+    return render(request, 'thanks.html')
