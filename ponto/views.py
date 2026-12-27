@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 
 from .forms import LocalizationForm
@@ -11,8 +12,15 @@ def home(request):
         form = LocalizationForm(request.POST)
 
         if form.is_valid():
-            Ponto(user=request.user).save()
-            return redirect('ponto:thanks')
+            ponto = Ponto(user=request.user)
+
+            try:
+                ponto.full_clean()
+            except ValidationError as error:
+                form.add_error(None, error)
+            else:
+                ponto.save()
+                return redirect('ponto:thanks')
 
     return render(request, 'index.html', context={'form': form})
 

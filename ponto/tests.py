@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
@@ -5,6 +6,20 @@ from .models import Ponto
 
 
 class PontoTest(TestCase):
+    def setUp(self):
+        self.username = 'user_test'
+        self.password = '123'
+
+        self.user = User.objects.create_user(
+            username=self.username,
+            password=self.password
+        )
+
+        self.client.login(
+            username=self.username,
+            password=self.password
+        )
+
     def test_ponto_uses_correct_template(self):
         request = self.client.get(reverse('ponto:home'))
 
@@ -31,9 +46,9 @@ class PontoTest(TestCase):
             'accuracy': 10
         })
 
-        username = Ponto.objects.filter(username='username').first()
+        ponto = Ponto.objects.filter(user=self.user).first()
 
-        self.assertEqual(username, 'username')
+        self.assertEqual(ponto.user.username, self.username)
 
     def test_time_limite(self):
         self.client.post(reverse('ponto:home'), data={
@@ -46,4 +61,6 @@ class PontoTest(TestCase):
             'accuracy': 10
         })
 
-        self.assertEqual(request.status_code, 200)
+        errors = request.context['form'].errors['__all__']
+
+        self.assertIn('Você já bateu ponto hoje!', errors)
