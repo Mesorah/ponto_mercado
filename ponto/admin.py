@@ -1,3 +1,9 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Ponto
+
+
+@admin.register(Ponto)
+class PontoAdmin(admin.ModelAdmin):
+    list_display = ('user', 'time')
+    readonly_fields = ['time']
