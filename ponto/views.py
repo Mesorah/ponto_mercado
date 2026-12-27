@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 
@@ -5,6 +6,7 @@ from .forms import LocalizationForm
 from .models import Ponto
 
 
+@login_required(redirect_field_name="authors:login")
 def home(request):
     form = LocalizationForm()
 

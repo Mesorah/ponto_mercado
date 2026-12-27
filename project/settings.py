@@ -113,7 +113,7 @@ USE_I18N = True
 USE_TZ = True
 
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = 'ponto:home'
 LOGOUT_REDIRECT_URL = 'login'
 
 

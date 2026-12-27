@@ -8,6 +8,11 @@
     <script src="{% static 'js/location.js' %}" defer></script>
 </head>
 <body>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+
     <form action="" method="post" id="location-form">
         {% csrf_token %}
 
